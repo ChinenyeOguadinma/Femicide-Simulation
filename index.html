@@ -536,7 +536,7 @@
     };
 
     // >>> PASTE YOUR LINKEDIN PROFILE LINK BETWEEN THE QUOTES BELOW <<<
-    const LINKEDIN_URL = "https://www.linkedin.com/in/chinenyeoguadinma/";
+    const LINKEDIN_URL = "https://www.linkedin.com/in/your-profile";
 
     const LinkedInIcon = ({ className = "w-4 h-4" }) => (
       <svg className={className} fill="currentColor" viewBox="0 0 24 24">
@@ -544,11 +544,30 @@
       </svg>
     );
 
-    const VERIFIED_RESOURCES = [
-      { name: 'WARIF (Women at Risk International Foundation)', phone: '+234 809 210 0009', location: 'Lagos, Nigeria', web: 'warifng.org', services: '24/7 Crisis Line, Medical & Legal Aid' },
-      { name: 'Mirabel Centre', phone: '+234 818 777 7000', location: 'LUTH, Lagos', web: 'mirabelcentre.org', services: 'Free Assault Referral & Counseling' },
-      { name: 'Stand to End Rape (STER) Initiative', phone: '+234 809 596 7000', location: 'National Coverage', web: 'standtoendrape.org', services: 'Advocacy & Legal Assistance' },
-      { name: 'FIDA Nigeria (Federation of Women Lawyers)', phone: '+234 805 244 3300', location: 'Abuja & Nationwide', web: 'fida.org.ng', services: 'Free Legal Representation' }
+    // SARC list: Directory of SARCs in Nigeria (Oct 2024), supported by the RoLAC programme.
+    const SARC_CENTRES = [
+      { state: 'Adamawa', centres: 'Hope Centre 1 & Women Development One-Stop Centre (Yola) · Hope Centre 2 (Numan)' },
+      { state: 'Akwa Ibom', centres: 'Agape Centre (Eket) · Heartland Alliance SARC (Uyo)' },
+      { state: 'Anambra', centres: 'Ntasi Centre, General Hospital (Enugwu-Ukwu)' },
+      { state: 'Bayelsa', centres: 'Heartland Alliance SARC (Yenagoa)' },
+      { state: 'Borno', centres: 'Nelewa Centre, Umar Shehu Hospital (Maiduguri)' },
+      { state: 'Cross River', centres: 'Heartland Alliance SARC & State One-Stop Centre (Calabar) · One-Stop Centres in Bakassi, Ugep, Ikom, Ogoja' },
+      { state: 'Delta', centres: 'SARCs at Asaba Specialist Hospital, Ughelli General Hospital, Warri Central Hospital' },
+      { state: 'Ebonyi', centres: 'Nduru One Stop Centre, AE-FUTHA (Abakaliki)' },
+      { state: 'Edo', centres: 'Vivian Centre, GRA (Benin City)' },
+      { state: 'Ekiti', centres: 'Moremi Clinics in Ado-Ekiti (EKSUTH), Ikole, Ikere' },
+      { state: 'Enugu', centres: 'Tamar SARC (state) · WACOL Tamar SARC (Enugu)' },
+      { state: 'FCT (Abuja)', centres: 'Cece Yara Child Advocacy Centre (Wuse 2) · Awyetu SARC, Bwari General Hospital' },
+      { state: 'Jigawa', centres: 'Jigawa SARC, General Hospital (Dutse)' },
+      { state: 'Kaduna', centres: 'Salama Centres 1–4: Kakuri, Tudun Wada, Zaria, Kafanchan' },
+      { state: 'Kano', centres: 'Waraka SARC, Murtala Muhammad Hospital (Kano)' },
+      { state: 'Kebbi', centres: 'Mai Talle Tara SARC, Kebbi Medical Centre (Kalgo)' },
+      { state: 'Kwara', centres: 'Ajike Care Centre, General Hospital (Ilorin)' },
+      { state: 'Lagos', centres: 'Mirabel Centre, LASUTH (Ikeja) · WARIF (Yaba) · Cece Yara (Gbagada) · Idera Centre (Igando)' },
+      { state: 'Niger', centres: 'Rayuwa Centre, Police Clinic (Minna)' },
+      { state: 'Ogun', centres: 'The Spring Centre (Abeokuta) · Ogun SARC, OOUTH (Sagamu)' },
+      { state: 'Sokoto', centres: 'Nana Khadija Centre, Specialist Hospital (Sokoto)' },
+      { state: 'Yobe', centres: 'Shifa Centre (Damaturu) · SARCs in Potiskum, Nguru, Gashua, Geidam' }
     ];
 
     function App() {
@@ -561,6 +580,7 @@
         try { sessionStorage.setItem('jabali-notice-seen', 'yes'); } catch (e) {}
       };
       const [supportModalOpen, setSupportModalOpen] = useState(false);
+      const [sarcQuery, setSarcQuery] = useState('');
       const [soundActive, setSoundActive] = useState(true);
       const [selectedCharacter, setSelectedCharacter] = useState(CHARACTERS[0]);
 
@@ -684,7 +704,7 @@
                 className="px-3.5 py-2 rounded-lg bg-dp-navy hover:bg-dp-blue text-white font-bold transition flex items-center space-x-1.5 shadow-sm"
               >
                 <PhoneCall className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Helplines</span>
+                <span className="hidden sm:inline">Find a SARC</span>
               </button>
             </nav>
           </header>
@@ -763,7 +783,7 @@
                   <span className="text-xs font-bold uppercase tracking-wider text-dp-blue">About the creator</span>
                   <h3 className="font-heading font-extrabold text-xl text-dp-navy">Chinenye Oguadinma</h3>
                   <p className="text-sm text-slate-700 leading-relaxed">
-                    Chinenye is a data storyteller and communications strategist based in Abuja, Nigeria. She builds data-driven stories and interactive experiences that make hard issues easier to understand and act on. A winner of the first DataFest Africa Hackathon and currently the communications officer at Dataphyte.
+                    Chinenye is a data storyteller and communications strategist based in Abuja, Nigeria. She builds data-driven stories and interactive experiences that make hard issues easier to understand and act on. A winner of the first edition of the DataFest Africa Hackathon and communications officer at Dataphyte.
                   </p>
                   <p className="text-sm text-slate-700 leading-relaxed">
                     This simulation was created to show the quiet warning signs that come before femicide, and the doors that stayed closed when women asked for help.
@@ -1090,7 +1110,7 @@
                       onClick={() => setSupportModalOpen(true)}
                       className="px-4 py-2.5 rounded-xl bg-dp-lightBlue hover:bg-blue-100 text-dp-navy text-xs font-bold transition border border-dp-border"
                     >
-                      View Support Helplines
+                      Find a SARC Near You
                     </button>
                   </div>
                 </div>
@@ -1115,7 +1135,7 @@
                     onClick={() => setSupportModalOpen(true)}
                     className="px-4 py-2 rounded-xl border border-dp-border text-xs font-bold text-dp-navy hover:bg-slate-50"
                   >
-                    Helplines
+                    Find a SARC
                   </button>
                   <button
                     onClick={dismissDisclaimer}
@@ -1128,29 +1148,47 @@
             </div>
           )}
 
-          {/* HELPLINES MODAL */}
+          {/* SARC MODAL */}
           {supportModalOpen && (
             <div className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
               <div className="bg-white border border-dp-border rounded-2xl max-w-xl w-full p-6 space-y-4 shadow-xl max-h-[85vh] overflow-y-auto custom-scrollbar">
-                <div className="flex items-center justify-between border-b border-dp-border pb-3">
-                  <h3 className="font-heading font-extrabold text-lg text-dp-navy">Support & Response Helplines</h3>
+                <div className="flex items-start justify-between border-b border-dp-border pb-3">
+                  <div>
+                    <h3 className="font-heading font-extrabold text-lg text-dp-navy">Find a Sexual Assault Referral Centre</h3>
+                    <p className="text-xs text-dp-mutedText mt-1">Free, confidential care under one roof: emergency medical treatment, forensic examination, HIV prevention medicine (PEP), counselling, legal guidance and referrals to shelter. Go as soon as you can, ideally within 72 hours.</p>
+                  </div>
                   <button
                     onClick={() => setSupportModalOpen(false)}
                     className="p-1.5 rounded-lg text-dp-mutedText hover:text-dp-navy"
+                    aria-label="Close"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
 
-                <div className="space-y-3">
-                  {VERIFIED_RESOURCES.map((res, idx) => (
-                    <div key={idx} className="border border-dp-border rounded-xl p-4 space-y-1">
-                      <div className="font-bold text-sm text-dp-navy">{res.name}</div>
-                      <div className="text-xs font-semibold text-dp-blue">{res.phone} · {res.location}</div>
-                      <div className="text-xs text-slate-700">{res.services}</div>
-                      <div className="text-xs text-dp-mutedText">{res.web}</div>
+                <input
+                  type="search"
+                  value={sarcQuery}
+                  onChange={(e) => setSarcQuery(e.target.value)}
+                  placeholder="Search by state or town, e.g. Lagos or Kano"
+                  className="w-full border border-dp-border rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-dp-blue"
+                />
+
+                <div className="space-y-2.5">
+                  {SARC_CENTRES.filter((r) => (r.state + ' ' + r.centres).toLowerCase().includes(sarcQuery.trim().toLowerCase())).map((r) => (
+                    <div key={r.state} className="border border-dp-border rounded-xl p-3.5">
+                      <div className="font-bold text-sm text-dp-navy">{r.state}</div>
+                      <div className="text-xs text-slate-700 leading-relaxed mt-0.5">{r.centres}</div>
                     </div>
                   ))}
+                  {SARC_CENTRES.filter((r) => (r.state + ' ' + r.centres).toLowerCase().includes(sarcQuery.trim().toLowerCase())).length === 0 && (
+                    <p className="text-xs text-dp-mutedText">No centre listed for that search. Try the state name, or email the SARC Network below.</p>
+                  )}
+                </div>
+
+                <div className="bg-slate-50 border border-dp-border rounded-xl p-3.5 text-xs text-slate-700 leading-relaxed">
+                  For phone numbers and addresses of each centre, or if there is no centre in your state, email the SARC Network at <a className="font-semibold text-dp-blue underline" href="mailto:sarcnetworkng@gmail.com">sarcnetworkng@gmail.com</a>. In an emergency, go to the nearest hospital or police station.
+                  <div className="text-[10px] text-dp-mutedText mt-2">Source: Directory of Sexual Assault Referral Centres in Nigeria (Oct 2024), established with the Rule of Law and Anti-Corruption (RoLAC) Programme. New centres open regularly, so some states may have more than are listed here.</div>
                 </div>
               </div>
             </div>
